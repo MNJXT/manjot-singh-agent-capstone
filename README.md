@@ -7,7 +7,7 @@
 | Checklist item | Where |
 |---|---|
 | Track & topic | **Agent** track · Gatekeeper / Policy-Routing Graph · Ollama `qwen3:4b-instruct` (4.0B, Q4_K_M) |
-| 10-minute demo video | **▶ [Demo video (Google Drive)](PASTE_DRIVE_LINK_HERE)** |
+| 10-minute demo video | **▶ [Demo video (Google Drive)](https://drive.google.com/file/d/17bP9WAeHnCNMHbB2sOhrEF7VV1u5O1F6/view?usp=sharing)** |
 | One-command run | [`./run.sh`](run.sh) — see [Quick start](#-quick-start) |
 | Langfuse trace & eval proof | [Evaluation](#-evaluation-langfuse-dataset-run), [`eval/run_eval.py`](eval/run_eval.py), [`docs/langfuse_traces/`](docs/langfuse_traces/) |
 

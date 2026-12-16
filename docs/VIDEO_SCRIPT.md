@@ -1,5 +1,7 @@
 # Demo video: chapters, transcript and credits
 
+**Watch:** https://drive.google.com/file/d/17bP9WAeHnCNMHbB2sOhrEF7VV1u5O1F6/view?usp=sharing
+
 Length 8:10 (1920x1080, 30 fps). The video follows the structure the guidelines ask for:
 problem statement, GitHub repo walkthrough, live run, evaluation, Langfuse trace walkthrough and the
 failure-to-fix post-mortem.
