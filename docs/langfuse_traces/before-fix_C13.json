@@ -61,7 +61,8 @@
     "          generation llm:reply-writer  [636 ms, tokens 204 in / 82 out, prompt refund-reply v1]",
     "      guardrail  final-decision",
     "  span       experiment-item-evaluation  [1 ms]",
-    "    evaluator  evaluator  [1 ms]"
+    "    evaluator  evaluator  [1 ms]",
+    "span       share-public-link"
   ],
   "observations": [
     {
@@ -456,6 +457,17 @@
       "statusMessage": "",
       "input": "{\"input\": {\"message\": \"Changed my mind about the saree in #ORD1013, please refund.\", \"customer_email\": \"pooja.reddy@example.com\"}, \"output\": {\"request_id\": \"REQ-CBD47880\", \"decision\": \"auto_approve\", \"rule_code\": \"within_policy\", \"refund_amount\": 1200.0, \"explanation\": \"Delivered 10 days ago, within the 30-day window. A Rs 99 return-shipping fee applies to change-of-mind returns.\", \"order_id\": \"ORD-1013\", \"id_source\": \"llm\", \"intake\": {\"order_id\": \"ORD-1013\", \"reason_category\": \"changed_mind\", \"reason_summary\": \"Changed mind about saree\"}, \"sql\": \"SELECT * FROM orders WHERE order_id = 'ORD-1013'\", \"sql_source\": \"llm\", \"order\": {\"order_id\": \"ORD-1013\", \"customer_email\": \"pooja.reddy@example.com\", \"customer_name\": \"Pooja Reddy\", \"item_name\": \"Printed saree\", \"category\": \"apparel\", \"order_value\": 1299.0, \"status\": \"delivered\", \"ordered_on\": \"2026-12-01\", \"delivered_on\": \"2026-12-05\", \"final_sale\": 0, \"refund_status\": \"none\", \"refund_amount\": null, \"refunded_on\": null}, \"prior_refunds_90d\": 0, \"ticket\": {\"ticket_id\": \"TCK-00003\", \"status\": \"closed_auto_approved\", \"order_updated\": true}, \"reply\": \"Hi Pooja,  \\nRefund for ORD-1013 (Printed saree) is approved automatically since it was delivered 10 days ago\\u2014within 30 days. A Rs 99 return shipping fee applies. You\\u2019ll get Rs 1,200.00. Ticket: TCK-00003.  \\n\\nThank you! \\ud83d\\ude0a\", \"reply_source\": \"llm\", \"path\": [\"intake\", \"lookup_order\", \"check_policy\", \"auto_approve\", \"respond\"], \"tools_exposed_by_servers\": {\"sqlite\": [\"read_query\", \"write_query\", \"create_table\", \"list_tables\", \"describe_table\", \"append_insight\"], \"refund_policy\": [\"verify_return_policy\", \"log_ticket_decision\"]}, \"tools_kept_for_agent\": [\"log_ticket_decision\", \"read_query\", \"verify_return_policy\"], \"trace_id\": \"4da1b433a8a416ad88a2f6f226a21d5a\", \"trace_url\": \"https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/4da1b433a8a416ad88a2f6f226a21d5a\", \"db\": {\"tickets\": [{\"decision\": \"auto_approve\", \"rule_code\": \"within_policy\", \"refund_amount\": 1200.0, \"status\": \"closed_auto_approved\"}], \"order\": {\"refund_status\": \"approved\", \"refund_amount\": 1200.0}}}, \"expected_output\": {\"decision\": \"auto_approve\", \"order_id\": \"ORD-1013\", \"rule_code\": \"within_policy\", \"refund_amount\": 1200, \"reason_category\": \"changed_mind\", \"order_refund_status_after\": \"approved\"}, \"metadata\": {\"case_id\": \"C13\", \"edge_case\": \"change of mind: Rs 99 fee deducted + non-canonical ID '#ORD1013'\"}}",
       "output": "[{\"name\": \"decision_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"rule_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"refund_exact\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"db_state_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"reply_consistent\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"order_id_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"reason_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"case_pass\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}]"
+    },
+    {
+      "id": "8b32466e8005c91e",
+      "type": "SPAN",
+      "name": "share-public-link",
+      "parentObservationId": "cb73c08ff53ab217",
+      "startTime": "2026-12-16T12:26:10.074000Z",
+      "model": "",
+      "promptName": "",
+      "level": "DEFAULT",
+      "statusMessage": ""
     }
   ]
 }

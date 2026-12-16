@@ -61,7 +61,8 @@
     "          generation llm:reply-writer  [772 ms, tokens 198 in / 96 out, prompt refund-reply v1]",
     "      guardrail  final-decision  [1 ms]",
     "  span       experiment-item-evaluation  [1 ms]",
-    "    evaluator  evaluator  [1 ms]"
+    "    evaluator  evaluator  [1 ms]",
+    "span       share-public-link"
   ],
   "observations": [
     {
@@ -457,6 +458,17 @@
       "level": "DEFAULT",
       "statusMessage": "",
       "output": "{\"evaluator_count\": 1, \"evaluation_count\": 8, \"failed_evaluator_count\": 0, \"skipped_evaluator_count\": 0}"
+    },
+    {
+      "id": "71b4b66c8ee1b4a8",
+      "type": "SPAN",
+      "name": "share-public-link",
+      "parentObservationId": "772bdd15543d2539",
+      "startTime": "2026-12-16T12:26:10.074000Z",
+      "model": "",
+      "promptName": "",
+      "level": "DEFAULT",
+      "statusMessage": ""
     }
   ]
 }

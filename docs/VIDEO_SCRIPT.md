@@ -74,5 +74,5 @@ failure-to-fix post-mortem.
 - Narration: a synthetic voice, Kokoro-82M (open source, Apache-2.0), generated locally from the transcript above.
 - Motion-graphics cards, sound design, mix (-14 LUFS) and captions: the ETai video foundation
   (HyperFrames cards, long-form mixer, kinetic captions, timeline renderer), run locally at no cost.
-- Music: "Jalandhar" and "Dhaka" by Kevin MacLeod (incompetech.com), licensed under Creative Commons:
+- Music: "Jalandhar" by Kevin MacLeod (incompetech.com), licensed under Creative Commons:
   By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).

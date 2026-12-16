@@ -62,7 +62,8 @@
     "      guardrail  final-decision  [1 ms]",
     "  span       experiment-item-evaluation  [1 ms]",
     "    evaluator  evaluator  [1 ms]",
-    "  span       public-link  [1 ms]"
+    "  span       public-link  [1 ms]",
+    "span       share-public-link"
   ],
   "observations": [
     {
@@ -465,6 +466,17 @@
       "parentObservationId": "f3f6c366a43403cd",
       "startTime": "2026-12-16T11:24:00.107000Z",
       "latency": 0.001,
+      "model": "",
+      "promptName": "",
+      "level": "DEFAULT",
+      "statusMessage": ""
+    },
+    {
+      "id": "19466f69278b24fc",
+      "type": "SPAN",
+      "name": "share-public-link",
+      "parentObservationId": "20a10220908df5a2",
+      "startTime": "2026-12-16T12:26:10.075000Z",
       "model": "",
       "promptName": "",
       "level": "DEFAULT",

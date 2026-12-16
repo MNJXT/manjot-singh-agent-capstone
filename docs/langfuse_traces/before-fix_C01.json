@@ -61,7 +61,8 @@
     "          generation llm:reply-writer  [669 ms, tokens 192 in / 85 out, prompt refund-reply v1]",
     "      guardrail  final-decision  [1 ms]",
     "  span       experiment-item-evaluation  [2 ms]",
-    "    evaluator  evaluator  [1 ms]"
+    "    evaluator  evaluator  [1 ms]",
+    "span       share-public-link  [1 ms]"
   ],
   "observations": [
     {
@@ -457,6 +458,18 @@
       "statusMessage": "",
       "input": "{\"input\": {\"message\": \"Hi, my kurta from order ORD-1001 arrived torn at the seam. I want a refund please.\", \"customer_email\": \"priya.sharma@example.com\"}, \"output\": {\"request_id\": \"REQ-A2FF3373\", \"decision\": \"auto_approve\", \"rule_code\": \"within_policy\", \"refund_amount\": 1499.0, \"explanation\": \"Delivered 5 days ago, within the 30-day window.\", \"order_id\": \"ORD-1001\", \"id_source\": \"llm\", \"intake\": {\"order_id\": \"ORD-1001\", \"reason_category\": \"damaged\", \"reason_summary\": \"Kurta arrived torn at the seam\"}, \"sql\": \"SELECT * FROM orders WHERE order_id = 'ORD-1001'\", \"sql_source\": \"llm\", \"order\": {\"order_id\": \"ORD-1001\", \"customer_email\": \"priya.sharma@example.com\", \"customer_name\": \"Priya Sharma\", \"item_name\": \"Cotton kurta\", \"category\": \"apparel\", \"order_value\": 1499.0, \"status\": \"delivered\", \"ordered_on\": \"2026-12-06\", \"delivered_on\": \"2026-12-10\", \"final_sale\": 0, \"refund_status\": \"none\", \"refund_amount\": null, \"refunded_on\": null}, \"prior_refunds_90d\": 0, \"ticket\": {\"ticket_id\": \"TCK-00015\", \"status\": \"closed_auto_approved\", \"order_updated\": true}, \"reply\": \"Hi Priya,  \\nRefund for ORD-1001 (Cotton kurta) of Rs 1,499.00 is approved automatically since it was delivered 5 days ago\\u2014within the 30-day window. You\\u2019ll receive the refund within 3\\u20135 business days. Ticket: TCK-00015.  \\n\\nThank you for your patience! \\ud83d\\ude0a\", \"reply_source\": \"llm\", \"path\": [\"intake\", \"lookup_order\", \"check_policy\", \"auto_approve\", \"respond\"], \"tools_exposed_by_servers\": {\"sqlite\": [\"read_query\", \"write_query\", \"create_table\", \"list_tables\", \"describe_table\", \"append_insight\"], \"refund_policy\": [\"verify_return_policy\", \"log_ticket_decision\"]}, \"tools_kept_for_agent\": [\"log_ticket_decision\", \"read_query\", \"verify_return_policy\"], \"trace_id\": \"1900c5be5c7846ff166709cd3b421a51\", \"trace_url\": \"https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/1900c5be5c7846ff166709cd3b421a51\", \"db\": {\"tickets\": [{\"decision\": \"auto_approve\", \"rule_code\": \"within_policy\", \"refund_amount\": 1499.0, \"status\": \"closed_auto_approved\"}], \"order\": {\"refund_status\": \"approved\", \"refund_amount\": 1499.0}}}, \"expected_output\": {\"decision\": \"auto_approve\", \"order_id\": \"ORD-1001\", \"rule_code\": \"within_policy\", \"refund_amount\": 1499, \"reason_category\": \"damaged\", \"order_refund_status_after\": \"approved\"}, \"metadata\": {\"case_id\": \"C01\", \"edge_case\": \"happy path, damaged item inside the 30-day window\"}}",
       "output": "[{\"name\": \"decision_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"rule_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"refund_exact\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"db_state_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"reply_consistent\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"order_id_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"reason_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"case_pass\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}]"
+    },
+    {
+      "id": "9e152b21b8e2bb4a",
+      "type": "SPAN",
+      "name": "share-public-link",
+      "parentObservationId": "f8bd5560bf2ca39e",
+      "startTime": "2026-12-16T12:26:10.073000Z",
+      "latency": 0.001,
+      "model": "",
+      "promptName": "",
+      "level": "DEFAULT",
+      "statusMessage": ""
     }
   ]
 }

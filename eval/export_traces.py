@@ -95,7 +95,9 @@ def main() -> None:
     if shots.exists():
         md += ["## Screenshots (trace tree, latency, token usage, eval dashboard)", "",
                "Real Langfuse UI captures of public traces (no login needed to open the links), plus an eval",
-               "dashboard drawn from the scores fetched through the Langfuse API.", ""]
+               "dashboard drawn from the scores fetched through the Langfuse API. On a public trace page the header's",
+               "total duration also counts the `share-public-link` span that published the trace afterwards; each",
+               "run's own time is on its `refund-request` span (and in the table below).", ""]
         for png, caption in json.loads(shots.read_text()).items():
             md += [f"**{png}** - {caption}", "", f"![{png}]({png})", ""]
     trees = {}

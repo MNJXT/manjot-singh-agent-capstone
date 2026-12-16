@@ -6,7 +6,7 @@
 | **Root cause** | prompt `refund-intake` **v1** listed category names without definitions |
 | **Fix** | prompt `refund-intake` **v2** (definitions + tie-breakers), versioned in Langfuse Prompt Management |
 | **Verified by** | Langfuse Dataset run [`after-fix-intake-v2`](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=711a2b1fe2a5f109): **15/15** |
-| **Public traces** | every trace of both runs is shareable: the links below open **without a Langfuse login** |
+| **Public traces** | the links below open **without a Langfuse login**. The header's total duration also counts a small `share-public-link` span added afterwards to publish the trace; the run's own time is on the `refund-request` span |
 | **Reproduce** | `python eval/run_eval.py --before` (v1) and `python eval/run_eval.py` (v2). Runs are deterministic (temperature 0, seed 42); v1 fails the same 4 cases every time |
 
 ## 1. Symptom

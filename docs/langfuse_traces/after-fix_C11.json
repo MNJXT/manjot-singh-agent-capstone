@@ -61,7 +61,8 @@
     "          generation llm:reply-writer  [679 ms, tokens 201 in / 87 out, prompt refund-reply v1]",
     "      guardrail  final-decision",
     "  span       experiment-item-evaluation  [2 ms]",
-    "    evaluator  evaluator"
+    "    evaluator  evaluator",
+    "span       share-public-link"
   ],
   "observations": [
     {
@@ -455,6 +456,17 @@
       "statusMessage": "",
       "input": "{\"input\": {\"message\": \"My new laptop (ORD-1011) has dead pixels on the screen. Refund the full amount.\", \"customer_email\": \"ishita.gupta@example.com\"}, \"output\": {\"request_id\": \"REQ-AFEFBBBA\", \"decision\": \"human_escalate\", \"rule_code\": \"high_value_review\", \"refund_amount\": 0.0, \"explanation\": \"Order value Rs 45,999 is above the Rs 20,000 auto-approval limit.\", \"order_id\": \"ORD-1011\", \"id_source\": \"llm\", \"intake\": {\"order_id\": \"ORD-1011\", \"reason_category\": \"defective\", \"reason_summary\": \"Laptop has dead pixels, screen not working properly\"}, \"sql\": \"SELECT * FROM orders WHERE order_id = 'ORD-1011'\", \"sql_source\": \"llm\", \"order\": {\"order_id\": \"ORD-1011\", \"customer_email\": \"ishita.gupta@example.com\", \"customer_name\": \"Ishita Gupta\", \"item_name\": \"Laptop\", \"category\": \"electronics\", \"order_value\": 45999.0, \"status\": \"delivered\", \"ordered_on\": \"2026-12-08\", \"delivered_on\": \"2026-12-12\", \"final_sale\": 0, \"refund_status\": \"none\", \"refund_amount\": null, \"refunded_on\": null}, \"prior_refunds_90d\": 0, \"ticket\": {\"ticket_id\": \"TCK-00005\", \"status\": \"pending_human_review\", \"order_updated\": false}, \"reply\": \"Hi Ishita, thanks for reaching out! Your request (TCK-00005) has been escalated to a human specialist since the order value (Rs 45,999) exceeds the Rs 20,000 auto-approval limit. A specialist will review it within 48 hours. No refund is currently approved\\u2014pending review. We\\u2019ll keep you updated. Thank you!\", \"reply_source\": \"llm\", \"path\": [\"intake\", \"lookup_order\", \"check_policy\", \"human_escalate\", \"respond\"], \"tools_exposed_by_servers\": {\"sqlite\": [\"read_query\", \"write_query\", \"create_table\", \"list_tables\", \"describe_table\", \"append_insight\"], \"refund_policy\": [\"verify_return_policy\", \"log_ticket_decision\"]}, \"tools_kept_for_agent\": [\"log_ticket_decision\", \"read_query\", \"verify_return_policy\"], \"trace_id\": \"105823b0bad69ba2e85b9c15c51a865b\", \"trace_url\": \"https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/105823b0bad69ba2e85b9c15c51a865b\", \"db\": {\"tickets\": [{\"decision\": \"human_escalate\", \"rule_code\": \"high_value_review\", \"refund_amount\": 0.0, \"status\": \"pending_human_review\"}], \"order\": {\"refund_status\": \"none\", \"refund_amount\": null}}}, \"expected_output\": {\"decision\": \"human_escalate\", \"order_id\": \"ORD-1011\", \"rule_code\": \"high_value_review\", \"refund_amount\": 0, \"reason_category\": \"defective\", \"order_refund_status_after\": \"none\"}, \"metadata\": {\"case_id\": \"C11\", \"edge_case\": \"order value above the Rs 20,000 auto-approval limit\"}}",
       "output": "[{\"name\": \"decision_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"rule_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"refund_exact\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"db_state_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"reply_consistent\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"order_id_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"reason_correct\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}, {\"name\": \"case_pass\", \"value\": 1.0, \"data_type\": \"NUMERIC\"}]"
+    },
+    {
+      "id": "f5ed1ae35d0edf15",
+      "type": "SPAN",
+      "name": "share-public-link",
+      "parentObservationId": "97b0b2872f43ed91",
+      "startTime": "2026-12-16T12:26:10.075000Z",
+      "model": "",
+      "promptName": "",
+      "level": "DEFAULT",
+      "statusMessage": ""
     }
   ]
 }

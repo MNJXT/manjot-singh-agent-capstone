@@ -8,7 +8,9 @@ trace's evaluation scores.
 ## Screenshots (trace tree, latency, token usage, eval dashboard)
 
 Real Langfuse UI captures of public traces (no login needed to open the links), plus an eval
-dashboard drawn from the scores fetched through the Langfuse API.
+dashboard drawn from the scores fetched through the Langfuse API. On a public trace page the header's
+total duration also counts the `share-public-link` span that published the trace afterwards; each
+run's own time is on its `refund-request` span (and in the table below).
 
 **01_trace_tree.png** - Trace tree of eval case C15 (prompt injection): every LangGraph node, prompt step, generation and MCP tool span with its latency; the `case_pass: 1.00 +7` badge holds the 8 eval scores.
 
@@ -118,6 +120,7 @@ span       experiment-item-run  [5151 ms]
   span       experiment-item-evaluation  [2 ms]
     evaluator  evaluator  [1 ms]
   span       public-link  [1 ms]
+span       share-public-link
 ```
 
 ### Trace tree: after-fix C10
@@ -152,6 +155,7 @@ span       experiment-item-run  [3598 ms]
   span       experiment-item-evaluation  [1 ms]
     evaluator  evaluator  [1 ms]
   span       public-link  [1 ms]
+span       share-public-link
 ```
 
 ### Trace tree: after-fix C15
@@ -185,4 +189,5 @@ span       experiment-item-run  [4790 ms]
   span       experiment-item-evaluation  [1 ms]
     evaluator  evaluator  [1 ms]
   span       public-link  [1 ms]
+span       share-public-link
 ```
