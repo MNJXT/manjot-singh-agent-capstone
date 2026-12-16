@@ -394,6 +394,7 @@ class RefundAgent:
         as_of_date: Optional[str] = None,
         request_id: Optional[str] = None,
         tags: tuple = (),
+        public: bool = False,
     ) -> dict:
         request_id = request_id or settings.new_request_id()
         version = intake_version or PROMPTS["refund-intake"]["production"]
@@ -425,6 +426,8 @@ class RefundAgent:
                     name="refund-request", as_type="agent",
                     input={"message": message, "customer_email": email},
                 ) as root:
+                    if public:  # shareable read-only link, used for the demo video and docs
+                        lf.set_current_trace_as_public()
                     final = await self.graph.ainvoke(state, config=run_config)
                     p = final["policy"]
                     decision_tag = "approved" if p["decision"] == "auto_approve" else "escalated"

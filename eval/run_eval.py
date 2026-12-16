@@ -18,6 +18,7 @@ Usage:
   python eval/run_eval.py --before     # reproduce the pre-fix run (intake prompt v1)
   python eval/run_eval.py --no-guardrails   # ablation: ID-normalisation + reply guardrails off
   python eval/run_eval.py --local      # same scoring without Langfuse
+  python eval/run_eval.py --public     # traces shareable by link (used for docs/langfuse_traces)
 The database is re-seeded before every run, so results are repeatable.
 """
 from __future__ import annotations
@@ -87,7 +88,7 @@ async def run_one(case_input: dict, expected: dict, opts: dict) -> dict:
         out = await agent.run(
             case_input["message"], case_input["customer_email"],
             session_id=opts["run_name"], intake_version=opts["intake_version"],
-            guardrails=opts["guardrails"], tags=("eval", opts["mode"]),
+            guardrails=opts["guardrails"], tags=("eval", opts["mode"]), public=opts["public"],
         )
     out["db"] = db_state(out["request_id"], expected["order_id"])
     return out
@@ -128,12 +129,14 @@ def main() -> None:
     parser.add_argument("--no-guardrails", action="store_true", help="turn the reliability guardrails off")
     parser.add_argument("--intake-version", type=int, default=None, help="force a refund-intake prompt version")
     parser.add_argument("--local", action="store_true", help="do not use Langfuse")
+    parser.add_argument("--public", action="store_true", help="make each trace viewable by link without login")
     args = parser.parse_args()
 
     version = args.intake_version or (1 if args.before else PROMPTS["refund-intake"]["production"])
     mode = "before-fix" if args.before else "after-fix"
     run_name = f"{mode}-intake-v{version}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
-    opts = {"run_name": run_name, "intake_version": version, "guardrails": not args.no_guardrails, "mode": mode}
+    opts = {"run_name": run_name, "intake_version": version, "guardrails": not args.no_guardrails, "mode": mode,
+            "public": args.public}
     print(f"Seeding database ... {seed()} orders. Run: {run_name} (model {settings.OLLAMA_MODEL})")
 
     lf = None if args.local else settings.get_langfuse()

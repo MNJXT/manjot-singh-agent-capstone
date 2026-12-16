@@ -1,0 +1,13 @@
+{
+ "01_trace_tree.png": "Trace tree of eval case C15 (prompt injection): every LangGraph node, prompt step, generation and MCP tool span with its latency; the `case_pass: 1.00 +7` badge holds the 8 eval scores.",
+ "02_trace_timeline_latency.png": "Timeline view of the same trace: where the time goes (the two LLM calls dominate; MCP tool calls take milliseconds).",
+ "03_trace_graph_view.png": "Graph view: the gatekeeper graph as Langfuse reconstructs it from the trace.",
+ "04_generation_tokens_latency_prompt.png": "Intake generation of the live-run injection trace: latency 0.48 s, time to first token, 424 tokens, model qwen3:4b-instruct, the full prompt (refund-intake v2) and the JSON output.",
+ "05_mcp_tool_read_query_sql.png": "MCP tool span `read_query` (official SQLite MCP server): the SQL the LLM wrote and the order row returned.",
+ "06_mcp_tool_policy_verdict.png": "MCP tool span `verify_return_policy` (local FastMCP): the typed input and the deterministic verdict `human_escalate / outside_return_window`.",
+ "07_trace_tags_session_user.png": "Trace header of the live run: session, user (customer email) and tags, including the outcome tags `escalated` and `rule:outside_return_window`.",
+ "08_failure_before_C10_intake_v1.png": "Failure: case C10 with prompt v1 (bare labels) - \"wrong size\" filed as `wrong_item`.",
+ "09_fix_after_C10_intake_v2.png": "Fix: the same message with prompt v2 (definitions + tie-breakers) - `size_fit`.",
+ "10_before_after_comparison.png": "Side by side: only the prompt version changed between the two runs.",
+ "11_eval_dashboard_scores.png": "Eval dashboard drawn from the scores fetched through the Langfuse API: per-score averages and the case x score grid for both dataset runs (before-fix 11/15, after-fix 15/15)."
+}

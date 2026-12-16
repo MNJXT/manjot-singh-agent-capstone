@@ -2,10 +2,11 @@
 
 | | |
 |---|---|
-| **Caught by** | the deterministic `reason_correct` score in Langfuse Dataset run [`before-fix-intake-v1`](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=fdde9f7f6811f5c9) |
+| **Caught by** | the deterministic `reason_correct` score in Langfuse Dataset run [`before-fix-intake-v1`](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=ce94182c4a4905c8) |
 | **Root cause** | prompt `refund-intake` **v1** listed category names without definitions |
 | **Fix** | prompt `refund-intake` **v2** (definitions + tie-breakers), versioned in Langfuse Prompt Management |
-| **Verified by** | Langfuse Dataset run [`after-fix-intake-v2`](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=5204bfa87662b6f0): **15/15** |
+| **Verified by** | Langfuse Dataset run [`after-fix-intake-v2`](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=711a2b1fe2a5f109): **15/15** |
+| **Public traces** | every trace of both runs is shareable: the links below open **without a Langfuse login** |
 | **Reproduce** | `python eval/run_eval.py --before` (v1) and `python eval/run_eval.py` (v2). Runs are deterministic (temperature 0, seed 42); v1 fails the same 4 cases every time |
 
 ## 1. Symptom
@@ -33,7 +34,7 @@ job. But `reason_correct` was only **73%**:
 
 ## 3. Root cause, read from the trace
 
-In the **before** trace of C10 ([open in Langfuse](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/8f864882433855ec7268ef9a15dad121)),
+In the **before** trace of C10 ([open in Langfuse](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/3cae8b720e9ab5dfd49253065fd76180)),
 the `ChatOllama` generation under `intake → llm:intake` is linked to prompt **`refund-intake` v1**
 (162 input tokens) and returned:
 
@@ -64,15 +65,15 @@ the improvement is attributable to the fix.
 
 | | Before (prompt v1) | After (prompt v2) |
 |---|---|---|
-| Langfuse trace | [8f864882…](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/8f864882433855ec7268ef9a15dad121) | [e6494f03…](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/e6494f031faf44b170832988492f57ad) |
+| Langfuse trace | [3cae8b72…](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/3cae8b720e9ab5dfd49253065fd76180) | [3d260815…](https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/3d26081561413e4c0eedbfe9e5dacfa4) |
 | Prompt linked to the intake generation | `refund-intake` v1 | `refund-intake` v2 |
 | Intake generation: tokens in / out | 162 / 35 | 382 / 35 |
-| Intake generation latency | 465 ms | 465 ms |
+| Intake generation latency | 503 ms | 455 ms |
 | Intake JSON `reason_category` | `wrong_item` ❌ | `size_fit` ✅ |
 | Ticket row `reason_category` (DB state) | `wrong_item` | `size_fit` |
 | Decision / rule (policy gate) | `human_escalate` / `final_sale_item` | unchanged |
 | Trace scores | `reason_correct` 0, `case_pass` 0 | all 8 scores = 1 |
-| Whole agent run | 2,029 ms, 618 / 152 tokens | 1,773 ms, 838 / 152 tokens |
+| Whole agent run | 3,377 ms, 618 / 147 tokens | 1,778 ms, 838 / 147 tokens |
 
 Exported trace trees and observations: [`docs/langfuse_traces/before-fix_C10.json`](../docs/langfuse_traces/before-fix_C10.json),
 [`after-fix_C10.json`](../docs/langfuse_traces/after-fix_C10.json) (C11 is exported too). Index:

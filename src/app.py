@@ -66,7 +66,8 @@ async def handle(message: str, email: str, session_id: str):
     if not message.strip() or not email.strip():
         return "Please enter both an email and a message.", "", {}, tickets_table()
     agent = await get_agent()
-    r = await agent.run(message, email, session_id=session_id, tags=("ui-demo",))
+    r = await agent.run(message, email, session_id=session_id, tags=("ui-demo",),
+                        public=os.getenv("PUBLIC_TRACES") == "1")
     return summary_markdown(r), r["reply"], {k: r.get(k) for k in DETAIL_KEYS}, tickets_table()
 
 

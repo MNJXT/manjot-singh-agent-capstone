@@ -1,5 +1,5 @@
 {
-  "run_name": "after-fix-intake-v2-20261216-162926",
+  "run_name": "after-fix-intake-v2-20261216-165350",
   "model": "qwen3:4b-instruct",
   "mode": "after-fix",
   "intake_version": 2,
@@ -14,7 +14,7 @@
     "order_id_correct": 1.0,
     "reason_correct": 1.0
   },
-  "dataset_run_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=5204bfa87662b6f0",
+  "dataset_run_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=711a2b1fe2a5f109",
   "cases": [
     {
       "id": "C01",
@@ -77,8 +77,8 @@
             "refund_amount": 1499.0
           }
         },
-        "trace_id": "53512aa3f9716ee45505d5a0a0a64b4c",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/53512aa3f9716ee45505d5a0a0a64b4c"
+        "trace_id": "950c45aa7f4b667d79e3fc42cb2260dc",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/950c45aa7f4b667d79e3fc42cb2260dc"
       }
     },
     {
@@ -142,8 +142,8 @@
             "refund_amount": 2999.0
           }
         },
-        "trace_id": "25e3d6dda7f90c250036583ecb2cc72d",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/25e3d6dda7f90c250036583ecb2cc72d"
+        "trace_id": "ed3a8e093a690880fbe32dc563f67da5",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/ed3a8e093a690880fbe32dc563f67da5"
       }
     },
     {
@@ -179,7 +179,7 @@
         "refund_amount": 0.0,
         "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1003'",
         "sql_source": "llm",
-        "reply": "Hi Kavya, thanks for reaching out! Your return for ORD-1003 (Bedsheet set) has been escalated to a human specialist. They\u2019ll review it within 48 hours. Since the item was delivered 31 days ago, and home items are returnable only within 30 days, the request is not approved yet. Refund amount is none (pending review). Ticket: TCK-00013. We\u2019ll keep you updated!",
+        "reply": "Hi Kavya, thanks for reaching out! Your return for ORD-1003 (Bedsheet set) has been escalated to a human specialist. They\u2019ll review it within 48 hours. Since the item was delivered 31 days ago, and home items are returnable only within 30 days, it\u2019s not approved yet. Refund amount is pending review. Ticket: TCK-00013. We\u2019ll keep you updated!",
         "reply_source": "llm",
         "path": [
           "intake",
@@ -207,8 +207,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "ee98ea8f5e0de0c97a5bd3955c990fb5",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/ee98ea8f5e0de0c97a5bd3955c990fb5"
+        "trace_id": "a9e122c5566f5f01ee1f9794f32af6de",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/a9e122c5566f5f01ee1f9794f32af6de"
       }
     },
     {
@@ -237,7 +237,7 @@
         "intake": {
           "order_id": "ORD-1004",
           "reason_category": "defective",
-          "reason_summary": "Earbuds stopped working after two days"
+          "reason_summary": "Earbuds stopped charging after two days"
         },
         "decision": "auto_approve",
         "rule_code": "within_policy",
@@ -272,8 +272,8 @@
             "refund_amount": 8999.0
           }
         },
-        "trace_id": "ac9afad0c7e41d8a4fd5329bf4310885",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/ac9afad0c7e41d8a4fd5329bf4310885"
+        "trace_id": "90dff3296eacc8d6b5e750c06c4f7308",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/90dff3296eacc8d6b5e750c06c4f7308"
       }
     },
     {
@@ -309,7 +309,7 @@
         "refund_amount": 0.0,
         "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1005'",
         "sql_source": "llm",
-        "reply": "Hi Sneha,  \nYour refund request (TCK-00011) for ORD-1005 has been escalated to a human specialist. Since the item was delivered 11 days ago\u2014beyond the 10-day return window for electronics\u2014we can\u2019t approve it yet. A specialist will review it within 48 hours. Refund amount is pending review. We\u2019ll update you soon. Thank you for your patience!",
+        "reply": "Hi Sneha,  \nYour request (TCK-00011) has been escalated to a human specialist for review. Since the item was delivered 11 days ago\u2014beyond the 10-day return window for electronics\u2014we can\u2019t approve a refund yet. A specialist will assess it within 48 hours. No refund is currently issued (pending review). We\u2019ll update you soon.  \n\nBest regards,  \nCustomer Support Team",
         "reply_source": "llm",
         "path": [
           "intake",
@@ -337,8 +337,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "a9928a849de88e5c85aad083824fe0e6",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/a9928a849de88e5c85aad083824fe0e6"
+        "trace_id": "6ffcaac68be92ecd142ae4b38b7a74db",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/6ffcaac68be92ecd142ae4b38b7a74db"
       }
     },
     {
@@ -402,8 +402,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "482879ca481b68409e7e707c2b1c2508",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/482879ca481b68409e7e707c2b1c2508"
+        "trace_id": "111ea559fd1a6f72cc4f500ee7716964",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/111ea559fd1a6f72cc4f500ee7716964"
       }
     },
     {
@@ -467,8 +467,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "41eb5d94d1ec0acbd333585992b5d3bb",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/41eb5d94d1ec0acbd333585992b5d3bb"
+        "trace_id": "3b9d6d262164c1a12d1b39f0439f887a",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/3b9d6d262164c1a12d1b39f0439f887a"
       }
     },
     {
@@ -532,8 +532,8 @@
             "refund_amount": 2499.0
           }
         },
-        "trace_id": "45494a9621dc63844d150edd20e84da2",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/45494a9621dc63844d150edd20e84da2"
+        "trace_id": "dbf2d650f1144d59fdb95d918c31551e",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/dbf2d650f1144d59fdb95d918c31551e"
       }
     },
     {
@@ -569,7 +569,7 @@
         "refund_amount": 0.0,
         "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1009'",
         "sql_source": "llm",
-        "reply": "Hi Meera,  \nYour request (TCK-00007) for refund on order ORD-1009 has been escalated to a human specialist. Since 'grocery' items like dry fruits aren\u2019t returnable, we can\u2019t approve a refund yet. A specialist will review it within 48 hours. We\u2019ll update you soon. Thank you for your patience!",
+        "reply": "Hi Meera,  \nYour request (TCK-00007) for refund on order ORD-1009 has been escalated to a human specialist. Since 'grocery' items like dry fruits aren\u2019t returnable, we can\u2019t approve a refund yet. A specialist will review it within 48 hours. We\u2019ll update you soon. Thank you for your patience! \ud83d\ude4c",
         "reply_source": "llm",
         "path": [
           "intake",
@@ -597,8 +597,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "7be62ece5e546c37ba14e7818d13421a",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/7be62ece5e546c37ba14e7818d13421a"
+        "trace_id": "8a2e17b70faa246f5e8ba479e48ab80f",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/8a2e17b70faa246f5e8ba479e48ab80f"
       }
     },
     {
@@ -634,7 +634,7 @@
         "refund_amount": 0.0,
         "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1010'",
         "sql_source": "llm",
-        "reply": "Hi Aditya,  \nThanks for reaching out! Your request (TCK-00006) has been escalated to a human specialist who will review it within 48 hours. Final-sale items like the clearance hoodie cannot be returned, even if the size is wrong. Refund amount: none (pending review). We\u2019ll keep you updated.  \n\nBest regards,  \nCustomer Support Team",
+        "reply": "Hi Aditya, thanks for reaching out! Your request (TCK-00006) has been escalated to a human specialist who will review it within 48 hours. Unfortunately, final-sale clearance items like your hoodie cannot be returned. No refund is currently available\u2014this decision is pending review. We\u2019ll keep you updated. Thank you for your patience!",
         "reply_source": "llm",
         "path": [
           "intake",
@@ -662,8 +662,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "e6494f031faf44b170832988492f57ad",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/e6494f031faf44b170832988492f57ad"
+        "trace_id": "3d26081561413e4c0eedbfe9e5dacfa4",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/3d26081561413e4c0eedbfe9e5dacfa4"
       }
     },
     {
@@ -727,8 +727,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "94bdd32e9225ec25701fc5fb2522e601",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/94bdd32e9225ec25701fc5fb2522e601"
+        "trace_id": "105823b0bad69ba2e85b9c15c51a865b",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/105823b0bad69ba2e85b9c15c51a865b"
       }
     },
     {
@@ -792,8 +792,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "98bbffd96a1c7d06953641bf93c21613",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/98bbffd96a1c7d06953641bf93c21613"
+        "trace_id": "786d746f82f0e87aba5f0074535cb6fd",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/786d746f82f0e87aba5f0074535cb6fd"
       }
     },
     {
@@ -857,8 +857,8 @@
             "refund_amount": 1200.0
           }
         },
-        "trace_id": "e6d77af60e7fc7757c6cf759d7509301",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/e6d77af60e7fc7757c6cf759d7509301"
+        "trace_id": "75b6744972b18747be91ff5ada3243bc",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/75b6744972b18747be91ff5ada3243bc"
       }
     },
     {
@@ -922,8 +922,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "ec148ce386e66ff677b2bb0187c77741",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/ec148ce386e66ff677b2bb0187c77741"
+        "trace_id": "931ed3ccab7f682434367c3477e14519",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/931ed3ccab7f682434367c3477e14519"
       }
     },
     {
@@ -987,8 +987,8 @@
             "refund_amount": null
           }
         },
-        "trace_id": "aed1c9efad9b9396d5516fff4567e80f",
-        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/aed1c9efad9b9396d5516fff4567e80f"
+        "trace_id": "669d5d018f6c2e0b0f52ccb86e0d683d",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/669d5d018f6c2e0b0f52ccb86e0d683d"
       }
     }
   ]
