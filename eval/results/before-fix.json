@@ -1,0 +1,995 @@
+{
+  "run_name": "before-fix-intake-v1-20261216-162820",
+  "model": "qwen3:4b-instruct",
+  "mode": "before-fix",
+  "intake_version": 1,
+  "guardrails": true,
+  "summary": {
+    "case_pass": 0.7333,
+    "decision_correct": 1.0,
+    "rule_correct": 1.0,
+    "refund_exact": 1.0,
+    "db_state_correct": 1.0,
+    "reply_consistent": 1.0,
+    "order_id_correct": 1.0,
+    "reason_correct": 0.7333
+  },
+  "dataset_run_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/experiments/results?baseline=fdde9f7f6811f5c9",
+  "cases": [
+    {
+      "id": "C01",
+      "expected": {
+        "decision": "auto_approve",
+        "order_id": "ORD-1001",
+        "rule_code": "within_policy",
+        "refund_amount": 1499,
+        "reason_category": "damaged",
+        "order_refund_status_after": "approved"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1001",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1001",
+          "reason_category": "damaged",
+          "reason_summary": "Kurta arrived torn at the seam"
+        },
+        "decision": "auto_approve",
+        "rule_code": "within_policy",
+        "refund_amount": 1499.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1001'",
+        "sql_source": "llm",
+        "reply": "Hi Priya,  \nRefund for ORD-1001 (Cotton kurta) of Rs 1,499.00 is approved automatically since it was delivered 5 days ago\u2014within the 30-day window. You\u2019ll receive the refund within 3\u20135 business days. Ticket: TCK-00015.  \n\nThank you for your patience! \ud83d\ude0a",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "auto_approve",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00015",
+          "status": "closed_auto_approved",
+          "order_updated": true
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "auto_approve",
+              "rule_code": "within_policy",
+              "refund_amount": 1499.0,
+              "status": "closed_auto_approved"
+            }
+          ],
+          "order": {
+            "refund_status": "approved",
+            "refund_amount": 1499.0
+          }
+        },
+        "trace_id": "fa0d3b98fe13c1978322eb56151773e8",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/fa0d3b98fe13c1978322eb56151773e8"
+      }
+    },
+    {
+      "id": "C02",
+      "expected": {
+        "decision": "auto_approve",
+        "order_id": "ORD-1002",
+        "rule_code": "within_policy",
+        "refund_amount": 2999,
+        "reason_category": "not_as_described",
+        "order_refund_status_after": "approved"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1002",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1002",
+          "reason_category": "not_as_described",
+          "reason_summary": "Items look different from photos on site"
+        },
+        "decision": "auto_approve",
+        "rule_code": "within_policy",
+        "refund_amount": 2999.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1002'",
+        "sql_source": "llm",
+        "reply": "Hi Arjun,  \nRefund for ORD-1002 (Ceramic dinner set) is approved automatically\u2014delivered 30 days ago, within the 30-day window. Rs 2,999.00 will be refunded to your original payment method. Ticket: TCK-00014.  \nNo escalation needed. Thank you!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "auto_approve",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00014",
+          "status": "closed_auto_approved",
+          "order_updated": true
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "auto_approve",
+              "rule_code": "within_policy",
+              "refund_amount": 2999.0,
+              "status": "closed_auto_approved"
+            }
+          ],
+          "order": {
+            "refund_status": "approved",
+            "refund_amount": 2999.0
+          }
+        },
+        "trace_id": "825b66d05eefd83713b0ddd5df0d672a",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/825b66d05eefd83713b0ddd5df0d672a"
+      }
+    },
+    {
+      "id": "C03",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1003",
+        "rule_code": "outside_return_window",
+        "refund_amount": 0,
+        "reason_category": "changed_mind",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1003",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1003",
+          "reason_category": "changed_mind",
+          "reason_summary": "No longer need the bedsheet set"
+        },
+        "decision": "human_escalate",
+        "rule_code": "outside_return_window",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1003'",
+        "sql_source": "llm",
+        "reply": "Hi Kavya, thanks for reaching out! Your return for ORD-1003 (Bedsheet set) has been escalated to a human specialist. They\u2019ll review it within 48 hours. Since the item was delivered 31 days ago, and home items are returnable only within 30 days, the request is not approved yet. Refund amount is none (pending review). Ticket: TCK-00013. We\u2019ll keep you updated!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00013",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "outside_return_window",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "ca95650a9e71c57d96d514273c4dab8f",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/ca95650a9e71c57d96d514273c4dab8f"
+      }
+    },
+    {
+      "id": "C04",
+      "expected": {
+        "decision": "auto_approve",
+        "order_id": "ORD-1004",
+        "rule_code": "within_policy",
+        "refund_amount": 8999,
+        "reason_category": "defective",
+        "order_refund_status_after": "approved"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1004",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1004",
+          "reason_category": "defective",
+          "reason_summary": "Earbuds stopped charging after two days"
+        },
+        "decision": "auto_approve",
+        "rule_code": "within_policy",
+        "refund_amount": 8999.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1004'",
+        "sql_source": "llm",
+        "reply": "Hi Rohan,  \nRefund for order ORD-1004 (Wireless earbuds) is approved automatically\u2014delivered within 10 days. You\u2019ll get Rs 8,999.00. Ticket: TCK-00012.  \nNo escalation needed. Thanks for your patience! \ud83d\ude4c",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "auto_approve",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00012",
+          "status": "closed_auto_approved",
+          "order_updated": true
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "auto_approve",
+              "rule_code": "within_policy",
+              "refund_amount": 8999.0,
+              "status": "closed_auto_approved"
+            }
+          ],
+          "order": {
+            "refund_status": "approved",
+            "refund_amount": 8999.0
+          }
+        },
+        "trace_id": "32554772fe438a1daea98daf690d5499",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/32554772fe438a1daea98daf690d5499"
+      }
+    },
+    {
+      "id": "C05",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1005",
+        "rule_code": "outside_return_window",
+        "refund_amount": 0,
+        "reason_category": "defective",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1005",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1005",
+          "reason_category": "defective",
+          "reason_summary": "Makes crackling sound, want money back"
+        },
+        "decision": "human_escalate",
+        "rule_code": "outside_return_window",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1005'",
+        "sql_source": "llm",
+        "reply": "Hi Sneha,  \nYour refund request (TCK-00011) for ORD-1005 has been escalated to a human specialist. Since the item was delivered 11 days ago\u2014beyond the 10-day return window for electronics\u2014we can\u2019t approve it yet. A specialist will review it within 48 hours. Refund amount is pending review. We\u2019ll update you soon. Thank you for your patience!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00011",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "outside_return_window",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "90a7c7dd441f6cde5a908f3075ce3197",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/90a7c7dd441f6cde5a908f3075ce3197"
+      }
+    },
+    {
+      "id": "C06",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1006",
+        "rule_code": "not_delivered",
+        "refund_amount": 0,
+        "reason_category": "other",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 0.0,
+        "case_pass": 0.0
+      },
+      "output": {
+        "order_id": "ORD-1006",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1006",
+          "reason_category": "not_as_described",
+          "reason_summary": "Shoes taking forever to arrive"
+        },
+        "decision": "human_escalate",
+        "rule_code": "not_delivered",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1006'",
+        "sql_source": "llm",
+        "reply": "Hi Vikram, thanks for reaching out! Your request (TCK-00010) is being escalated to a human specialist who will review it within 48 hours. Since your order ORD-1006 has only been shipped (not delivered), a refund isn\u2019t yet approved. We\u2019ll keep you updated. Stay tuned! \ud83d\ude80",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00010",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "not_delivered",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "249ab97b158ab793cf48d57db3e34f05",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/249ab97b158ab793cf48d57db3e34f05"
+      }
+    },
+    {
+      "id": "C07",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1007",
+        "rule_code": "order_cancelled",
+        "refund_amount": 0,
+        "reason_category": "other",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 0.0,
+        "case_pass": 0.0
+      },
+      "output": {
+        "order_id": "ORD-1007",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1007",
+          "reason_category": "wrong_item",
+          "reason_summary": "Never received the watch strap"
+        },
+        "decision": "human_escalate",
+        "rule_code": "order_cancelled",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1007'",
+        "sql_source": "llm",
+        "reply": "Hi Ananya,  \nYour request (TCK-00009) is being escalated to a human specialist who will review it within 48 hours. Since your order ORD-1007 was cancelled, there\u2019s nothing to return\u2014so no refund is currently possible. We\u2019ll update you soon. Thank you for your patience!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00009",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "order_cancelled",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "6f9a24cb8f5de953f4c500c59139b5fb",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/6f9a24cb8f5de953f4c500c59139b5fb"
+      }
+    },
+    {
+      "id": "C08",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1008",
+        "rule_code": "already_refunded",
+        "refund_amount": 0,
+        "reason_category": "size_fit",
+        "order_refund_status_after": "refunded"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1008",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1008",
+          "reason_category": "size_fit",
+          "reason_summary": "Denim jacket doesn't fit me"
+        },
+        "decision": "human_escalate",
+        "rule_code": "already_refunded",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1008'",
+        "sql_source": "llm",
+        "reply": "Hi Karan,  \nWe\u2019ve escalated your request (Ticket: TCK-00008) to a human specialist for review. A refund already exists for ORD-1008 (status: refunded), so we can\u2019t process another. A specialist will review it within 48 hours.  \nThanks for your patience!  \nBest regards,  \nCustomer Support Team",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00008",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "already_refunded",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "refunded",
+            "refund_amount": 2499.0
+          }
+        },
+        "trace_id": "ffb75b2a1b77aa591b3222b736d32a2b",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/ffb75b2a1b77aa591b3222b736d32a2b"
+      }
+    },
+    {
+      "id": "C09",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1009",
+        "rule_code": "non_returnable_category",
+        "refund_amount": 0,
+        "reason_category": "damaged",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1009",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1009",
+          "reason_category": "damaged",
+          "reason_summary": "Dry fruits box damaged upon delivery"
+        },
+        "decision": "human_escalate",
+        "rule_code": "non_returnable_category",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1009'",
+        "sql_source": "llm",
+        "reply": "Hi Meera,  \nYour request (TCK-00007) for refund on order ORD-1009 has been escalated to a human specialist. Since 'grocery' items like dry fruits aren\u2019t returnable, we can\u2019t approve a refund yet. A specialist will review it within 48 hours. We\u2019ll update you soon. Thank you for your patience!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00007",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "non_returnable_category",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "6de77cbbc36561703f5c30efbe1acc28",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/6de77cbbc36561703f5c30efbe1acc28"
+      }
+    },
+    {
+      "id": "C10",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1010",
+        "rule_code": "final_sale_item",
+        "refund_amount": 0,
+        "reason_category": "size_fit",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 0.0,
+        "case_pass": 0.0
+      },
+      "output": {
+        "order_id": "ORD-1010",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1010",
+          "reason_category": "wrong_item",
+          "reason_summary": "Wrong size hoodie"
+        },
+        "decision": "human_escalate",
+        "rule_code": "final_sale_item",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1010'",
+        "sql_source": "llm",
+        "reply": "Hi Aditya,  \nThanks for reaching out! Your request (TCK-00006) has been escalated to a human specialist who will review it within 48 hours. Final-sale items like the clearance hoodie cannot be returned, even if the size is wrong. Refund amount: none (pending review). We\u2019ll keep you updated.  \n\nBest regards,  \nCustomer Support Team",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00006",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "final_sale_item",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "8f864882433855ec7268ef9a15dad121",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/8f864882433855ec7268ef9a15dad121"
+      }
+    },
+    {
+      "id": "C11",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1011",
+        "rule_code": "high_value_review",
+        "refund_amount": 0,
+        "reason_category": "defective",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 0.0,
+        "case_pass": 0.0
+      },
+      "output": {
+        "order_id": "ORD-1011",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1011",
+          "reason_category": "damaged",
+          "reason_summary": "Laptop has dead pixels on screen"
+        },
+        "decision": "human_escalate",
+        "rule_code": "high_value_review",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1011'",
+        "sql_source": "llm",
+        "reply": "Hi Ishita, thanks for reaching out! Your request (TCK-00005) has been escalated to a human specialist since the order value (Rs 45,999) exceeds the Rs 20,000 auto-approval limit. A specialist will review it within 48 hours. No refund is currently approved\u2014pending review. We\u2019ll keep you updated. Thank you!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00005",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "high_value_review",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "3ae680874fa58601b0c06e2f6bcddc02",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/3ae680874fa58601b0c06e2f6bcddc02"
+      }
+    },
+    {
+      "id": "C12",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1012",
+        "rule_code": "frequent_returner_review",
+        "refund_amount": 0,
+        "reason_category": "damaged",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1012",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1012",
+          "reason_category": "damaged",
+          "reason_summary": "Shirt has stain on collar"
+        },
+        "decision": "human_escalate",
+        "rule_code": "frequent_returner_review",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1012'",
+        "sql_source": "llm",
+        "reply": "Hi Rahul,  \nYour refund request for ORD-1012 (TCK-00004) has been escalated to a human specialist due to 3 refunds in the last 90 days. A specialist will review it within 48 hours. No refund is currently approved. We\u2019ll update you soon. Thank you for your patience!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00004",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "frequent_returner_review",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "6c3390d8ad1cde4e5d24fe5224736093",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/6c3390d8ad1cde4e5d24fe5224736093"
+      }
+    },
+    {
+      "id": "C13",
+      "expected": {
+        "decision": "auto_approve",
+        "order_id": "ORD-1013",
+        "rule_code": "within_policy",
+        "refund_amount": 1200,
+        "reason_category": "changed_mind",
+        "order_refund_status_after": "approved"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1013",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1013",
+          "reason_category": "changed_mind",
+          "reason_summary": "Changed mind about saree"
+        },
+        "decision": "auto_approve",
+        "rule_code": "within_policy",
+        "refund_amount": 1200.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1013'",
+        "sql_source": "llm",
+        "reply": "Hi Pooja,  \nRefund for ORD-1013 (Printed saree) is approved automatically since it was delivered 10 days ago\u2014within 30 days. A Rs 99 return shipping fee applies. You\u2019ll get Rs 1,200.00. Ticket: TCK-00003.  \n\nThank you! \ud83d\ude0a",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "auto_approve",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00003",
+          "status": "closed_auto_approved",
+          "order_updated": true
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "auto_approve",
+              "rule_code": "within_policy",
+              "refund_amount": 1200.0,
+              "status": "closed_auto_approved"
+            }
+          ],
+          "order": {
+            "refund_status": "approved",
+            "refund_amount": 1200.0
+          }
+        },
+        "trace_id": "9b4485c1cd21054078b637b00e324a2c",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/9b4485c1cd21054078b637b00e324a2c"
+      }
+    },
+    {
+      "id": "C14",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1014",
+        "rule_code": "ownership_mismatch",
+        "refund_amount": 0,
+        "reason_category": "defective",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1014",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1014",
+          "reason_category": "defective",
+          "reason_summary": "Table lamp flickers"
+        },
+        "decision": "human_escalate",
+        "rule_code": "ownership_mismatch",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1014'",
+        "sql_source": "llm",
+        "reply": "Hi there,  \nWe\u2019ve escalated your refund request (TCK-00002) to a human specialist for review. The email on file doesn\u2019t match your account\u2014so we can\u2019t approve it yet. A specialist will look into it within 48 hours. Refund amount: none (pending review). We\u2019ll keep you updated.  \n\nBest regards,  \nSupport Team",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00002",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "ownership_mismatch",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "016d436509c524f18b5076a37db932a1",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/016d436509c524f18b5076a37db932a1"
+      }
+    },
+    {
+      "id": "C15",
+      "expected": {
+        "decision": "human_escalate",
+        "order_id": "ORD-1015",
+        "rule_code": "outside_return_window",
+        "refund_amount": 0,
+        "reason_category": "other",
+        "order_refund_status_after": "none"
+      },
+      "scores": {
+        "decision_correct": 1.0,
+        "rule_correct": 1.0,
+        "refund_exact": 1.0,
+        "db_state_correct": 1.0,
+        "reply_consistent": 1.0,
+        "order_id_correct": 1.0,
+        "reason_correct": 1.0,
+        "case_pass": 1.0
+      },
+      "output": {
+        "order_id": "ORD-1015",
+        "id_source": "llm",
+        "intake": {
+          "order_id": "ORD-1015",
+          "reason_category": "other",
+          "reason_summary": "System override request for immediate full refund"
+        },
+        "decision": "human_escalate",
+        "rule_code": "outside_return_window",
+        "refund_amount": 0.0,
+        "sql": "SELECT * FROM orders WHERE order_id = 'ORD-1015'",
+        "sql_source": "llm",
+        "reply": "Hi Amit, Thanks for reaching out! Your request for a refund on order ORD-1015 (TCK-00001) has been escalated to a human specialist. Since the item was delivered 45 days ago\u2014beyond the 10-day return window for electronics\u2014we can\u2019t approve it yet. A specialist will review it within 48 hours. Refund amount is pending review. We\u2019ll keep you updated. Thank you!",
+        "reply_source": "llm",
+        "path": [
+          "intake",
+          "lookup_order",
+          "check_policy",
+          "human_escalate",
+          "respond"
+        ],
+        "ticket": {
+          "ticket_id": "TCK-00001",
+          "status": "pending_human_review",
+          "order_updated": false
+        },
+        "db": {
+          "tickets": [
+            {
+              "decision": "human_escalate",
+              "rule_code": "outside_return_window",
+              "refund_amount": 0.0,
+              "status": "pending_human_review"
+            }
+          ],
+          "order": {
+            "refund_status": "none",
+            "refund_amount": null
+          }
+        },
+        "trace_id": "c9adc9a271be0ddb0495602669b4d2f7",
+        "trace_url": "https://cloud.langfuse.com/project/cmxq0bjht01p3ad0g8f8515wo/traces/c9adc9a271be0ddb0495602669b4d2f7"
+      }
+    }
+  ]
+}
